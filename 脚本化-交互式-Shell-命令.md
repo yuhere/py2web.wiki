@@ -3,6 +3,7 @@
 
 # How?
 
+# Core Logic?
 
 # Technical stack?
 
