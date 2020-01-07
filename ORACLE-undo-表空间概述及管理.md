@@ -18,7 +18,7 @@ undo_retention 用来指定 undo 中的记录保存时间，单位为秒，可�
 
 undo 数据一旦超过 undo_retention 设定的时间，已经提交的事务的数据就无法访问，会被置为过期状态，只要别的事务数据还没有覆盖这部分 undo数据，那这部分undo数据会一直存在。所以如果一个数据库的 undo 表空间设置足够大，数据库事务很小而且不多，那 undo_retention 这个参数的值并不会直接影响到数据库，只要没有事务覆盖undo数据，那就会持续有效。
 
-当然 undo 表空间并不是一直都可以重用的，如果一个事务没有结束，也就是事务还没有提交，那这部分 undo 数据是不能被重用的，或者 undo 表空间指定了 retention guarantee，undo 数据也不会被重用，除非过了 undo_retention 的时间。也就是说，一旦数据已经提交，且超过了 undo_retention 规定的时间内，那这部分 undo 数据将被置为 expired，这些回滚段将会被看做 free space，此时数据可以被覆盖。但如果 undo 表空间满了，新的事务就会自动覆盖已经提交的事物数据，即使在 undo_retention 的时间内，也会覆盖，除非指定了 retention guarantee 模式，才能保证在 undo_retention 设定的时间内不被覆盖。这里我们先来看一下 undo 的扩展顺序和覆盖的优先级：
+当然 undo 表空间并不是一直都可以重用的，如果一个事务没有结束，也就是事务还没有提交，那这部分 undo 数据是不能被重用的，或者 undo 表空间指定了 retention guarantee，undo 数据也不会被重用，除非过了 undo_retention 的时间。也就是说，一旦数据已经提交，且超过了 undo_retention 规定的时间内，那这部分 undo 数据将被置为 expired，这些回滚段将会被看做 free space，此时数据可以被覆盖。但如果 undo 表空间满了，新的事务就会自动覆盖已经提交的事务数据，即使在 undo_retention 的时间内，也会覆盖，除非指定了 retention guarantee 模式，才能保证在 undo_retention 设定的时间内不被覆盖。这里我们先来看一下 undo 的扩展顺序和覆盖的优先级：
 
   1. 先重用 undo 空闲（free状态）的空间，如没有或不够，下一步；
   2. 扩展 undo 数据文件中 free 状态空间（dba_free_space.bytes），如不够时，下一步；
@@ -28,7 +28,7 @@ undo 数据一旦超过 undo_retention 设定的时间，已经提交的事务�
 
 如上扩展步骤中第4步就是覆盖过期的 undo 数据，也就是已经提交，且时间超过了 undo_retention 设定的时间，第5步就是覆盖还没有过期，但是已经提交的 undo 数据。此时如果想 flashback 到这部分数据的话，就会提示快照过旧，也就是著名的ORA-1555错误了。
 
-下面我们来看一个简单的实验，undo表空间设置不合理，事物过多导致无法扩展undo或者覆盖undo表空间的情况：
+下面我们来看一个简单的实验，undo表空间设置不合理，事务过多导致无法扩展undo或者覆盖undo表空间的情况：
 
   1. 首先创建一个测试 undo 表空间，大小设置为 1M；
 
@@ -44,7 +44,7 @@ undo 数据一旦超过 undo_retention 设定的时间，已经提交的事务�
       System altered.
       ```
 
-  3. 创建一个测试表，并循环插入，致使事物大小超过1M；
+  3. 创建一个测试表，并循环插入，致使事务大小超过1M；
 
       ``` 
       SQL> create table test (a number);
