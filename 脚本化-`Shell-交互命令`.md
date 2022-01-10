@@ -82,7 +82,9 @@ session.disconnect();
 
 # 案例
 
-  + [ASH Dump Analyzer](https://github.com/yuhere/py2aco/wiki/ASH-Dump-Analyzer)
+  + [ASH Dump Analyzer](https://github.com/yuhere/py2aco/wiki/ASH-Dump-Analyzer) - ASH Dump 分析工具
+  + [L Project] - 运维项目中应用自动化
+  + [S Project] - Shell 开发项目中的自动化测试
 
 # Technical stack?
 
