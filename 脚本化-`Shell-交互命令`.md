@@ -51,7 +51,7 @@ log("<date>", shell.sendlnw("date"));
 log("wait <date>", shell.wait4PS1());
 log("<oraenv>", shell.sendlnw(". oraenv"));  // 设定 oraenv 环境变量
 log("wait <oraenv>", shell.wait4("] ? "));
-log("<oraenv>", "orcl19300");
+log("<oraenv>", shell.sendln("orcl19300"));
 log("wait <oraenv>", shell.wait4PS1());
 
 // 复制文件
