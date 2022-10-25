@@ -89,4 +89,4 @@ session.disconnect();
 # Technical stack?
 
   + [Rhino](https://github.com/mozilla/rhino) - Rhino is an open-source implementation of JavaScript written entirely in Java.
-  + [JSch](http://www.jcraft.com/jsch/) - JSch is a pure Java implementation of SSH2.
+  + [JSch](http://www.jcraft.com/jsch/) - JSch is a pure Java implementation of SSH2. JSch has been available at the [cenral maven repository](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22com.jcraft%22%20AND%20a%3A%22jsch%22).
