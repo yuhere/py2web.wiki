@@ -27,57 +27,76 @@
   + endlog来关闭日志写入；
 
 ``` javascript
-// 创建会话
-const session = mk_session(srv_cfg);
-log("connect...");
-log("connected...", session.connect());
 
-// 创建 shell
-const shell = mk_shell(session, Object.assign({}, srv_cfg_shell, {
-    FPS1: "[oracle@celvpvm06852 ~]$ ",      // string: 第一次等待字符串
-    typ: "-bash",                           // string: 为了 `wait` 的准确性，在第一次 `wait` 后，
-                                            // 通过类似 `PS1="[\s+gAXsrSHsSvyDAp03]\$ "` 命令重置 PS1，
-                                            // `\s` 代表 shell 类型，因此需要预先知道 `\s` 的值，也就是 shell 类型。
-    logf: "c:\\shell.log",  // string: 日志文件路径
-    loge : function(e) {},  // function: 日志输出函数
-    // waite: function(flg, elaps, times) {  // function: wait listener 函数
-    //   clog(flg, elaps, times)
-    // }
-}));
+const log = console.timedf("hello");
+const {
+    make_session, make_shell, scpfrom, scpto
+} = require("classpath:builtin/jsch.js");
 
-// 开始命令交互
-log("connect.", shell.connect());
-log("<date>", shell.sendlnw("date"));
-log("wait <date>", shell.wait4PS1());
-log("<oraenv>", shell.sendlnw(". oraenv"));  // 设定 oraenv 环境变量
-log("wait <oraenv>", shell.wait4("] ? "));
-log("<oraenv>", shell.sendln("orcl19300"));
-log("wait <oraenv>", shell.wait4PS1());
+log(arguments, module.uri);
 
-// 复制文件
-log("上传 dump 文件 ...", "upload dump file to...");
-const lfile = "c:\\data.dump";           // local 文件路径
-const rfile = "/home/oracle/data.dump";  // remote 文件路径
-scpto(session, lfile, rfile, function(/*String*/flg, /*long*/passed, /*long*/total){
-    log("upload...", flg, passed, total, passed/total*100 + "%");
-});
+function hello_main() {
+    // 创建会话
+    const session/*com.jcraft.jsch.Session*/ = make_session({
+        host: "127.0.0.1",
+        port: 22,
+        user: "oracle",
+        passwd: "Welcome1"
+    });
+    log("connect...");
+    log("connected...", session.connect());
+    // 创建 shell
+    const shell = make_shell(session, Object.assign({}, {
+        FPS1: "[oracle@celvpvm07578 ~]$ ",
+        logf: "./hello.log",     // 日志文件，保存所有的 ssh 输出
+        loge: function (buf) {   // 日志事件，ssh 输出片段
+            // log(buf);
+        },
+        // waite: function(flag, elapsed, times) {  // 等待检查事件
+        //     log(flg, elapsed, times)
+        // }
+    }));
 
-// 记录 shell 输出、生成 log，之后根据 log 进一步分析
-var summary_1_log = "c:\\summary_1.log";
-splus.shell.startlog(summary_1_log);
-if (splus.exec(A_SQL1, 1000 * 60 * 60) === -1) {
-  splus.exit();
-  log("分析失败了...summary 1...");
-  splus.shell.endlog();
-  return -1;
+    // 开始命令交互 并生成额外的 log 到本地
+    const log_fragment_1 = "./hello_fragment_1.log";  //
+    shell.startlog(log_fragment_1);
+    log("connect.", shell.connect());
+    log("<date>", shell.sendlnw("date"));
+    log("wait <date>", shell.wait4PS1());
+    log("<oraenv>", shell.sendlnw(". oraenv"));  // 设定 oraenv 环境变量
+    log("wait <oraenv>", shell.wait4("] ? "));
+    log("<oraenv>", shell.sendlnw("db199ncdb"));
+    log("wait <oraenv>", shell.wait4PS1());
+    shell.endlog();
+    //
+    const tmp_dir = java.lang.System.getProperty("java.io.tmpdir");
+    //
+    log("<echo>", shell.sendlnw("echo \"hello " + new Date() + "\" > hello.txt"));
+    log("wait <echo>", shell.wait4PS1());
+    // 下载文件
+    log("download file from server...");
+    const from_lfile = tmp_dir + "";           // local 文件路径
+    const from_rfile = "hello.txt";                  // remote 文件路径
+    scpfrom(session, from_rfile, from_lfile, function (/*String*/flg, /*long*/passed, /*long*/total) {
+        log("download...", flg, passed, total, passed / total * 100 + "%");
+    });
+
+    log("upload file to server...");
+    const to_lfile = tmp_dir + "/hello.txt";     // local 文件路径
+    const to_rfile = "hello_1.txt";          // remote 文件路径
+    scpto(session, to_lfile, to_rfile, function (/*String*/flg, /*long*/passed, /*long*/total) {
+        log("upload...", flg, passed, total, passed / total * 100 + "%");
+    });
+
+    log("<cat>", shell.sendlnw("cat hello_1.txt"));
+    log("wait <cat>", shell.wait4PS1());
+
+    // 关闭 shell、会话
+    shell.disconnect();
+    session.disconnect();
 }
-splus.shell.endlog();
-log("summary 1...生成图表..." + summary_1_log);
-var summary_1_thml = analyze_summary_1_echart(summary_1_log);
 
-// 关闭 shell、会话
-shell.disconnect();
-session.disconnect();
+hello_main();
 ```
 
 # 下载安装
