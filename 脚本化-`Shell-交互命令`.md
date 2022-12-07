@@ -80,6 +80,17 @@ shell.disconnect();
 session.disconnect();
 ```
 
+# 下载安装
+
+  * [jsch-scripting-win32-v1.0.1.zip](https://github.com/yuhere/py2web/releases/download/jsch-scripting-v1.0.1/jsch-scripting-win32-v1.0.1.zip)
+
+下载后解压到适当的地方，比如 `C:\jsch-scripting-win32-v1.0.1`, 然后打开控制台并执行下边的命令：
+
+``` shell
+C:\jsch-scripting-win32-v1.0.1>bin\rhino examples/hello.js
+14:17:56.292 hello  file:/C:/Driver_D/examples/hello.js  <<< 可以看到 hello.js 程序的输出
+```
+
 # 案例
 
   + [ASH Dump Analyzer](https://github.com/yuhere/py2aco/wiki/ASH-Dump-Analyzer) - ASH Dump 分析工具
