@@ -83,6 +83,7 @@ session.disconnect();
 # 下载安装
 
   * [jsch-scripting-win32-v1.0.1.zip](https://github.com/yuhere/py2web/releases/download/jsch-scripting-v1.0.1/jsch-scripting-win32-v1.0.1.zip)
+  * [jsch-scripting-Linux_x86_64-v1.0.1.tar.gz](https://github.com/yuhere/py2web/releases/download/jsch-scripting-v1.0.1/jsch-scripting-Linux_x86_64-v1.0.1.tar.gz)
 
 下载后解压到适当的地方，比如 `C:\jsch-scripting-win32-v1.0.1`, 然后打开控制台并执行下边的命令：
 
