@@ -99,16 +99,22 @@ function hello_main() {
 hello_main();
 ```
 
-# 下载安装
+# 安装
 
-  * [jsch-scripting-windows-v1.0.1.zip](https://github.com/yuhere/py2web/releases/download/jsch-scripting-v1.0.1/jsch-scripting-windows-v1.0.1.zip)
+
+## 前提
+
+  JRE 或 JDK 1.8 或以后的版本。可以在 $PATH 环境变量中找到 `java` 命令。
+
+## 下载并解压到适当的地方
+
   * [jsch-scripting-1.0.1-bin.tar.gz](https://github.com/yuhere/py2web/releases/download/jsch-scripting-1.0.1/jsch-scripting-1.0.1-bin.tar.gz)
 
-下载后解压到适当的地方，比如 `C:\jsch-scripting-win32-v1.0.1`, 然后打开控制台并执行下边的命令：
+比如 `C:\jsch-scripting-1.0.1`, 将 `C:\jsch-scripting-1.0.1\bin` 加入到 $PATH 环境变量中，然后打开控制台并执行下边的命令：
 
 ``` shell
-C:\jsch-scripting-win32-v1.0.1>bin\rhino examples/hello.js
-14:17:56.292 hello  file:/C:/Driver_D/examples/hello.js  <<< 可以看到 hello.js 程序的输出
+C:\jsch-scripting-1.0.1\examples>rhino hello.js
+14:17:56.292 hello  file:/C:/Driver_D/examples/hello.js  <<< 可以看到 hello.js 程序的输出说明它已经可以工作了
 ```
 
 # 案例
