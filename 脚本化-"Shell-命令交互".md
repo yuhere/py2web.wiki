@@ -3,7 +3,7 @@
 在运维工作中，有大量的操作是通过 ssh 客户端连接到主机上进行的，一部分操作是很机械化的。
 如果步骤比较繁琐，手工执行它们，即便是熟练的工程师也可能出现错误，并且效率不高。
 
-脚本化 `Shell 交互命令` 的目的是为了让这些操作能够自动的执行。
+脚本化 `Shell 命令交互` 的目的是为了让这些操作能够自动的执行。
 
 简单的说，它有点像 linux 的 [expect](https://en.wikipedia.org/wiki/Expect) 命令 或者 [Tera Term 的 Macro 功能](http://www.teraterm.net/manual/en/macro/)，
 对比它们，这个工具：
