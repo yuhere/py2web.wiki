@@ -5,7 +5,7 @@
 
 脚本化 `Shell 命令交互` 的目的是为了让这些操作能够自动的执行。
 
-常用的比如说，Linux 的 [expect](https://en.wikipedia.org/wiki/Expect) 命令 或者 [Tera Term 的 Macro 功能](http://www.teraterm.net/manual/en/macro/)，就是做这个用的。但对比他们 `jsch-scripting` 这个工具：
+常用的比如说，Linux 的 [expect](https://en.wikipedia.org/wiki/Expect) 命令 或者 [Tera Term 的 Macro 功能](http://www.teraterm.net/manual/en/macro/)，可以实现他们部分功能。但对比它们，`jsch-scripting` 这个工具：
 
   * 客户端脚本，不需要部署服务器端脚本，无侵入性；
   * 基于 Java 开发，跨平台使用，可以使用 swing 定制图形界面；
