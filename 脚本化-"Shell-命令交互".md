@@ -100,13 +100,9 @@ hello_main();
 
 ## 前提条件
 
-  JRE(或JDK) 1.8 或之后的版本。可以在 $PATH 环境变量中找到 `java` 命令。下载地址及安装方法参考《[安装 JRE](https://github.com/yuhere/py2web/wiki/%E5%AE%89%E8%A3%85-JRE)》
+JRE(或JDK) 1.8 或之后的版本。可以在 $PATH 环境变量中找到 `java` 命令。下载地址及安装方法参考《[安装 JRE](https://github.com/yuhere/py2web/wiki/%E5%AE%89%E8%A3%85-JRE)》
 
-## 下载并解压到适当的地方
-
-  * [jsch-scripting-1.0.1-bin.tar.gz](https://github.com/yuhere/py2web/releases/download/jsch-scripting-1.0.1/jsch-scripting-1.0.1-bin.tar.gz)
-
-比如 `C:\jsch-scripting-1.0.1`, 将 `C:\jsch-scripting-1.0.1\bin` 加入到 $PATH 环境变量中，然后打开控制台并执行下边的命令：
+设置 `java` 完成后，下载 [jsch-scripting-1.0.1-bin.tar.gz](https://github.com/yuhere/py2web/releases/download/jsch-scripting-1.0.1/jsch-scripting-1.0.1-bin.tar.gz) 并解压到适当的地方，比如 `C:\jsch-scripting-1.0.1`, 将 `C:\jsch-scripting-1.0.1\bin` 加入到 $PATH 环境变量中，然后打开控制台并执行下边的命令：
 
 ``` shell
 C:\jsch-scripting-1.0.1\examples>rhino hello.js
