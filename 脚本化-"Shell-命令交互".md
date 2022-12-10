@@ -6,21 +6,21 @@
 脚本化 `Shell 命令交互` 的目的是为了让这些操作能够自动的执行。
 
 简单的说，它有点像 linux 的 [expect](https://en.wikipedia.org/wiki/Expect) 命令 或者 [Tera Term 的 Macro 功能](http://www.teraterm.net/manual/en/macro/)，
-对比它们，这个工具：
+而 `jsch-scripting` 这个工具，对比它们：
 
   * 不需要部署服务器端脚本，无侵入性；
   * 基于 Java，跨平台使用，利用 swing/awt 可以定制化 UI；
   * 使用 JavaScript 编写脚本，高效、灵活；
   * SCP 传送文件；
 
-# How it work?工作原理?
+# How it work? 工作原理?
 
-脚本工作流程与手工操作流程一样：输入命令，根据输出结果判定下一步需要执行什么，如此反复。
+脚本化的工作流程与手工的操作流程一样：输入命令，根据输出结果判定下一步需要执行什么，如此反复。
 抽象出来命令如下：
 
-  + send - 发送命令；sendlnw 在命令上加 '\n' 并等待回显；
-  + wait - 等待输入满足等待条件；
-  + last - 获得从send到wait结束的输出内容；
+  + send - 发送命令；sendln 在命令上加上 '\n' 再发送; sendlnw 在命令上加 '\n' 并等待 '\n'；
+  + wait4 - 等待输入满足等待条件， wait4FPS1 等待提示符；
+  + last - 获得从 send 到 wait 结束的输出内容；lastN 获得最后 N 个(次)从 send 到 wait 结束的输出内容，最多 10 个(次)，需要注意的是输入的内容大小限制是1024 * 1024 CHAR；
   + scpfrom - 下载文件；
   + scpto - 上传文件；
   + startlog - 开始将日志写入指定文件，当输出的内容过多时内存中的数据可能会不完整，这时可以将输出写入文件;
