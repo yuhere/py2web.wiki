@@ -33,8 +33,8 @@ OpenJDK 64-Bit Server VM (build 25.191-b12, mixed mode)
   * [jre-8u144-linux-x64.rpm](https://www.oracle.com/cn/java/technologies/javase/javase8-archive-downloads.html#license-lightbox)
 
   
-  1. 把 tar.gz 解压到适当的地方，比如: 使用 `sudo tar zxvf jre-8u144-linux-i586.tar.gz -C /opt` 命令解压到 `/opts/jre_8u144` 目录中；
-  2. 把 `/opts/jre_8u144` 加入到环境变量 $PATH 中；
+  1. 把 tar.gz 解压到适当的地方，比如: 使用 `# tar zxvf jre-8u144-linux-i586.tar.gz -C /opt` 命令解压到 `/opts/jre_8u144` 目录中；
+  2. 把 `/opt/jre1.8.0_144` 加入到环境变量 $PATH 中；
   3. 确认 `java` 命令可用；
 
 ## 安装 JDK
