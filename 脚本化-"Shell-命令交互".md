@@ -101,7 +101,7 @@ hello_main();
 
 ## 前提条件
 
-  JRE(或JDK) 1.8 或之后的版本。可以在 $PATH 环境变量中找到 `java` 命令。
+  JRE(或JDK) 1.8 或之后的版本。可以在 $PATH 环境变量中找到 `java` 命令。下载地址及安装方法参考《[安装 JRE](https://github.com/yuhere/py2web/wiki/%E5%AE%89%E8%A3%85-JRE)》
 
 ## 下载并解压到适当的地方
 
