@@ -9,7 +9,7 @@
 
   * 客户端脚本，不需要部署服务器端脚本，无侵入性；
   * 基于 Java 开发，跨平台使用，可以使用 swing 定制图形界面；
-  * 采用 [Rhino](https://github.com/mozilla/rhino) JavaScript 引擎，编写脚本，高效、灵活；
+  * 采用 [Rhino](https://github.com/mozilla/rhino) JavaScript 引擎，编写脚本更高效、灵活；
   * SCP 传送文件；
 
 # How it work? 工作原理?
