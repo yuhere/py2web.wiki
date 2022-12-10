@@ -8,7 +8,7 @@
 常用的比如说，Linux 的 [expect](https://en.wikipedia.org/wiki/Expect) 命令 或者 [Tera Term 的 Macro 功能](http://www.teraterm.net/manual/en/macro/)，可以实现他们部分功能。但对比它们，`jsch-scripting` 这个工具：
 
   * 客户端脚本，不需要部署服务器端脚本，无侵入性；
-  * 基于 Java 开发，跨平台使用，可以使用 swing 定制图形界面；
+  * 基于 Java 开发，跨平台使用，可以使用 swing 定制图形界面，有非常多的 Java 库可以使用；
   * 采用 [Rhino](https://github.com/mozilla/rhino) JavaScript 引擎，编写脚本更高效、灵活；
   * SCP 传送文件；
 
