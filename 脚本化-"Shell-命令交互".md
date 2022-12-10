@@ -27,18 +27,17 @@
   + endlog来关闭日志写入；
 
 ``` javascript
-
 const log = console.timedf("hello");
 const {
     make_session, make_shell, scpfrom, scpto
 } = require("classpath:builtin/jsch.js");
 
-log(arguments, module.uri);
+log(module.uri, arguments);
 
 function hello_main() {
-    // 创建会话
+    // create a JSch session
     const session/*com.jcraft.jsch.Session*/ = make_session({
-        host: "127.0.0.1",
+        host: "10.65.46.151",
         port: 22,
         user: "oracle",
         passwd: "Welcome1"
@@ -48,22 +47,22 @@ function hello_main() {
     // 创建 shell
     const shell = make_shell(session, Object.assign({}, {
         FPS1: "[oracle@celvpvm07578 ~]$ ",
-        logf: "./hello.log",     // 日志文件，保存所有的 ssh 输出
-        loge: function (buf) {   // 日志事件，ssh 输出片段
+        logf: "./hello.log",     // log file location, for log all output of ssh interactive
+        loge: function (buf) {   // log event, trigger when response is comming from remote
             // log(buf);
         },
-        // waite: function(flag, elapsed, times) {  // 等待检查事件
+        // waite: function(flag, elapsed, times) {  // wait event
         //     log(flg, elapsed, times)
         // }
     }));
 
-    // 开始命令交互 并生成额外的 log 到本地
+    // start ssh interactive, and start generating another log to local until tmp_dir
     const log_fragment_1 = "./hello_fragment_1.log";  //
     shell.startlog(log_fragment_1);
     log("connect.", shell.connect());
     log("<date>", shell.sendlnw("date"));
     log("wait <date>", shell.wait4PS1());
-    log("<oraenv>", shell.sendlnw(". oraenv"));  // 设定 oraenv 环境变量
+    log("<oraenv>", shell.sendlnw(". oraenv"));
     log("wait <oraenv>", shell.wait4("] ? "));
     log("<oraenv>", shell.sendlnw("db199ncdb"));
     log("wait <oraenv>", shell.wait4PS1());
@@ -73,17 +72,16 @@ function hello_main() {
     //
     log("<echo>", shell.sendlnw("echo \"hello " + new Date() + "\" > hello.txt"));
     log("wait <echo>", shell.wait4PS1());
-    // 下载文件
     log("download file from server...");
-    const from_lfile = tmp_dir + "";           // local 文件路径
-    const from_rfile = "hello.txt";                  // remote 文件路径
+    const from_lfile = tmp_dir + "";           // local file location
+    const from_rfile = "hello.txt";            // remote file location
     scpfrom(session, from_rfile, from_lfile, function (/*String*/flg, /*long*/passed, /*long*/total) {
         log("download...", flg, passed, total, passed / total * 100 + "%");
     });
 
     log("upload file to server...");
-    const to_lfile = tmp_dir + "/hello.txt";     // local 文件路径
-    const to_rfile = "hello_1.txt";          // remote 文件路径
+    const to_lfile = tmp_dir + "/hello.txt";     // local file location
+    const to_rfile = "hello_1.txt";              // remote file location
     scpto(session, to_lfile, to_rfile, function (/*String*/flg, /*long*/passed, /*long*/total) {
         log("upload...", flg, passed, total, passed / total * 100 + "%");
     });
@@ -91,7 +89,7 @@ function hello_main() {
     log("<cat>", shell.sendlnw("cat hello_1.txt"));
     log("wait <cat>", shell.wait4PS1());
 
-    // 关闭 shell、会话
+    // close the shell, and session
     shell.disconnect();
     session.disconnect();
 }
@@ -101,10 +99,9 @@ hello_main();
 
 # 安装
 
+## 前提条件
 
-## 前提
-
-  JRE 或 JDK 1.8 或以后的版本。可以在 $PATH 环境变量中找到 `java` 命令。
+  JRE(或JDK) 1.8 或之后的版本。可以在 $PATH 环境变量中找到 `java` 命令。
 
 ## 下载并解压到适当的地方
 
