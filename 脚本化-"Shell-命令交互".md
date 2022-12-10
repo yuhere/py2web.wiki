@@ -5,12 +5,18 @@
 
 脚本化 `Shell 命令交互` 的目的是为了让这些操作能够自动的执行。
 
-简单的说，它有点像 linux 的 [expect](https://en.wikipedia.org/wiki/Expect) 命令 或者 [Tera Term 的 Macro 功能](http://www.teraterm.net/manual/en/macro/)，
-而 `jsch-scripting` 这个工具，对比它们：
+简单的说，这有点像 linux 的 [expect](https://en.wikipedia.org/wiki/Expect) 命令 或者 [Tera Term 的 Macro 功能](http://www.teraterm.net/manual/en/macro/)，而对比它们，我们更加需要：
 
-  * 不需要部署服务器端脚本，无侵入性；
-  * 基于 Java，跨平台使用，利用 swing/awt 可以定制化 UI；
-  * 使用 JavaScript 编写脚本，高效、灵活；
+  * 服务器无侵入性；
+  * 跨平台使用，并且可以定制的 UI 界面；
+  * 高效、灵活的脚本；
+  * 传送文件；
+
+`jsch-scripting` 就是这个工具。
+
+  * 客户端脚本，不需要部署服务器端脚本，无侵入性；
+  * 基于 Java 开发，跨平台使用，可以使用 swing 定制界面；
+  * 采用 [Rhino](https://github.com/mozilla/rhino) JavaScript 引擎，编写脚本，高效、灵活；
   * SCP 传送文件；
 
 # How it work? 工作原理?
