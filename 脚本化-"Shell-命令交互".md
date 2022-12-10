@@ -114,6 +114,12 @@ C:\jsch-scripting-1.0.1\examples>rhino hello.js
 14:17:56.292 hello  file:/C:/Driver_D/examples/hello.js  <<< 可以看到 hello.js 程序的输出说明它已经可以工作了
 ```
 
+## 升级
+
+在 `jsch-scripting-1.0.1\bin` 目录下可以看到有 2 组命令，分别是 `rhino` 和 `auto-updater` 的 `windows` 版本和 `*nix` 版本。`rhino.cmd` 或 `rhino.sh` 是运行 `.js` 的脚本的启动命名，另外的 `auto-updater.cmd` 和 `auto-updater.sh` 是自动升级命令。
+
+当运行自动升级命令时，它会自动地下载和更新 `jsch-scripting-1.0.1` 目录下的 `lib`(主要是 jsch-scripting-core-X.Y.Z.jar) 和 `examples` 中的内容，以获得最新的版本。
+
 # 案例
 
   + [ASH Dump Analyzer](https://github.com/yuhere/py2aco/wiki/ASH-Dump-Analyzer) - ASH Dump 分析工具
